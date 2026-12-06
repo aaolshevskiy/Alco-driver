@@ -115,9 +115,9 @@ var CATS=[
 var FOODS=['Трошки','Нормально','Наївся'];
 var LAG=[30,60,90];            // хв, поки алкоголь всмоктується
 var ABS=[1,0.95,0.9];          // частка алкоголю, що засвоюється
-var ELIM=[0.14,0.15,0.16];     // ‰ на годину
-var R=0.6;                     // коефіцієнт Відмарка (усереднений)
-var BUFFER=30;                 // запас, хв (режим «Скільки можна»)
+var ELIM=[0.10,0.11,0.12];     // ‰ на годину (обережно: повільне виведення)
+var R=0.55;                    // коефіцієнт Відмарка (обережний, як для жінок/повнішої статури)
+var BUFFER=60;                 // запас, хв (режим «Скільки можна»)
 var KEY='alco_control_v1';
 
 /* ---------- Стан ---------- */
@@ -202,12 +202,14 @@ function planBlock(){
   var main=A.g<=0?'0':(full>0?(full+' × '+midL):(rml>0?remL:'0'));
   var rem=A.g<=0?'':(full>0?(rml>0?('+ ще '+remL+' · '+descr):''):(rml>0?(descr+' ('+midL+')'):''));
   var total=lit?(Math.floor(aml/100)/10):(Math.floor(aml/step)*step);
+  var pk=A.g>0?model(A.g).peak:0;
+  var warn=pk>3?'Небезпечно для життя':(pk>1.5?'Дуже сильне сп\'яніння':(pk>0.8?'Сильне сп\'яніння':''));
   var sub=A.g<=0?('Більше не можна: вийде о '+hm(A.end0)+', а за кермо о '+hm(A.D)):('разом ≈ '+(lit?comma(total,1):total)+' '+(lit?'л':'мл')+' · запас '+BUFFER+' хв');
   return {A:A,html:
     '<div class="col"><div style="display:flex;flex-direction:column;gap:6px"><div class="cap">Мені за кермо о</div>'+
     '<div class="dl"><button class="step" data-a="dl-" aria-label="Раніше на 15 хвилин">'+ico(P.minus,22)+'</button><div class="t">'+hm2(S.dl)+'</div><button class="step" data-a="dl+" aria-label="Пізніше на 15 хвилин">'+ico(P.plus,22)+'</button></div></div>'+
     '<div style="display:flex;flex-direction:column;gap:4px"><div class="cap">Ще можна: '+c.full+'</div><div class="amain">'+main+'</div>'+(rem?'<div class="arem">'+rem+'</div>':'')+
-    '<div class="glasses">'+g+(full>6?'<span>+ ще '+(full-6)+'</span>':'')+'</div><div class="asub">'+sub+'</div></div></div>'};
+    '<div class="glasses">'+g+(full>6?'<span>+ ще '+(full-6)+'</span>':'')+'</div><div class="asub">'+sub+'</div>'+(pk>0.3?'<div class="asub" style="font-weight:800">Пік ≈ '+comma(pk)+' ‰'+(warn?' · '+warn:'')+'</div>':'')+'</div></div>'};
 }
 function hm2(m){ return pad(Math.floor(m/60))+':'+pad(m%60); }
 
@@ -276,7 +278,7 @@ function render(){
   if(UI.settings){
     h+='<div class="ov"><div class="sheet" role="dialog" aria-label="Налаштування"><h2>НАЛАШТУВАННЯ</h2>'+
        '<div class="wrow"><label for="winp" style="font-size:16px;font-weight:800">Ваша вага, кг</label><div class="dl"><button class="step" data-a="w-" aria-label="Менше на 1 кг">'+ico(P.minus,22)+'</button><input id="winp" type="number" inputmode="numeric" min="40" max="200" value="'+S.w+'"><button class="step" data-a="w+" aria-label="Більше на 1 кг">'+ico(P.plus,22)+'</button></div></div>'+
-       '<div class="note">Більше нічого вводити не треба. Розрахунок усереднений: виведення 0,14–0,16 ‰ на годину залежно від їжі. Час «можна» — коли алкоголю в крові буде 0,0 ‰. Це оцінка, а не вимір, точність залежить від людини. Якщо є сумнів — не сідайте за кермо.</div>'+
+       '<div class="note">Більше нічого вводити не треба. Розрахунок усереднений: обережна оцінка: виведення 0,10–0,12 ‰ на годину залежно від їжі, запас 60 хв. Час «можна» — коли алкоголю в крові буде 0,0 ‰. Це оцінка, а не вимір, точність залежить від людини. Якщо є сумнів — не сідайте за кермо.</div>'+
        '<button class="danger" data-a="clear">'+(UI.clearArmed?'Точно очистити? Торкніться ще раз':'Очистити журнал')+'</button>'+
        '<button class="primary" data-a="settings-close">ГОТОВО</button></div></div>';
   }
