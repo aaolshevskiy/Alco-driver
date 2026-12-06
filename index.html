@@ -121,9 +121,9 @@ var BUFFER=30;                 // запас, хв (режим «Скільки 
 var KEY='alco_control_v1';
 
 /* ---------- Стан ---------- */
-var S={drinks:[],nid:1,w:80,wSet:false,food:1,sc:0,plan:false,dl:480,tab:'log'};
+var S={v:2,drinks:[],nid:1,w:80,wSet:false,food:1,sc:0,plan:true,dl:480,tab:'log'};
 var UI={pick:false,settings:false,clearArmed:false};
-try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in S){ if(o[k]!==undefined) S[k]=o[k]; }}}catch(e){}
+try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in S){ if(o[k]!==undefined) S[k]=o[k]; } if(o.v!==2){ S.plan=true; S.v=2; }}}catch(e){}
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
 function nowMin(){ return Math.floor(Date.now()/60000); }
 // стара історія (понад 72 год) не потрібна
@@ -221,7 +221,7 @@ function render(){
   var c=CATS[S.sc], lit=!!c.lit, h='', plan=null;
   var A=S.plan?planBlock():null;
 
-  h+='<div class="hdr"><div class="seg"><button data-a="mode-when" class="'+(S.plan?'':'on')+'" aria-pressed="'+(!S.plan)+'">Коли за кермо</button><button data-a="mode-plan" class="'+(S.plan?'on':'')+'" aria-pressed="'+S.plan+'">Скільки можна</button></div>'+
+  h+='<div class="hdr"><div class="seg"><button data-a="mode-plan" class="'+(S.plan?'on':'')+'" aria-pressed="'+S.plan+'">Скільки можна</button><button data-a="mode-when" class="'+(S.plan?'':'on')+'" aria-pressed="'+(!S.plan)+'">Коли за кермо</button></div>'+
      '<button class="iconbtn" data-a="settings" aria-label="Налаштування">'+ico(P.gear,22)+'</button></div>';
 
   h+='<div class="hero"><div class="gauge" role="img" aria-label="Шкала: рівень алкоголю"><div class="fill" style="height:'+(Math.min(gauge/1.5,1)*234).toFixed(0)+'px"></div></div>';
