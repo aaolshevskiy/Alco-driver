@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FFD84D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,10 +14,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;background:#FFD84D}
+html,body{margin:0;background:#FFD84D;touch-action:manipulation;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;color:#111}
 button,input{font:inherit;color:#111}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:16px 20px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 .hdr{display:flex;justify-content:space-between;align-items:center}
 .seg{flex:1;display:flex;margin-right:12px}
@@ -29,7 +29,6 @@ button{cursor:pointer}
 .hero{display:flex;gap:16px;align-items:stretch}
 .gauge{width:64px;height:240px;flex:none;border:3px solid #111;border-radius:32px;background:#fff;position:relative;overflow:hidden;box-shadow:4px 4px 0 #111}
 .gauge .fill{position:absolute;left:0;right:0;bottom:0;background:#FF5A36}
-.gauge .lim{position:absolute;left:0;right:0;bottom:31px;border-top:3px dashed #111}
 .col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .cap{font-size:13px;font-weight:800;text-transform:uppercase}
 .big{margin:0;font-family:'Unbounded',sans-serif;font-weight:900;font-size:52px;line-height:1.05;letter-spacing:-0.03em}
@@ -118,7 +117,6 @@ var LAG=[30,60,90];            // хв, поки алкоголь всмокту
 var ABS=[1,0.95,0.9];          // частка алкоголю, що засвоюється
 var ELIM=[0.14,0.15,0.16];     // ‰ на годину
 var R=0.6;                     // коефіцієнт Відмарка (усереднений)
-var LIMIT=0.2;                 // ‰
 var BUFFER=30;                 // запас, хв (режим «Скільки можна»)
 var KEY='alco_control_v1';
 
@@ -139,21 +137,20 @@ function model(extraG){
   var now=nowMin(), lag=LAG[S.food], fa=ABS[S.food], el=ELIM[S.food]/60, w=S.w;
   var L=S.drinks.map(function(d){ return {t:d.t,k:gramsOf(d)*fa/(w*R)/lag}; });
   if(extraG>0) L.push({t:now,k:extraG*fa/(w*R)/lag});
-  if(!L.length) return {end:now,limitAt:now,cur:0,peak:0};
+  if(!L.length) return {end:now,cur:0,peak:0};
   var t0=Infinity,z=-Infinity,i;
   for(i=0;i<L.length;i++){ if(L[i].t<t0)t0=L[i].t; if(L[i].t>z)z=L[i].t; }
-  var b=0,cur=0,peak=0,end=-1,lastAbove=-1,cap=t0+30*1440;
+  var b=0,cur=0,peak=0,end=-1,cap=t0+30*1440;
   for(var t=t0;t<cap;t++){
     var inc=0;
     for(i=0;i<L.length;i++){ if(t>=L[i].t&&t<L[i].t+lag) inc+=L[i].k; }
     b+=inc; if(b>0) b=Math.max(0,b-el);
     if(t===now) cur=b;
     if(t>=now&&b>peak) peak=b;
-    if(b>LIMIT) lastAbove=t;
     if(t>=z+lag-1&&b<=0){ end=t; break; }
   }
   if(end<0) end=cap;
-  return {end:end,limitAt:Math.min(end,lastAbove>=0?lastAbove+1:t0),cur:cur,peak:peak};
+  return {end:end,cur:cur,peak:peak};
 }
 function deadlineMin(){
   var d=new Date(); d.setHours(Math.floor(S.dl/60),S.dl%60,0,0);
@@ -220,18 +217,18 @@ function render(){
   var prev=app.querySelector('.scroll'), keep=prev?prev.scrollTop:0;
   var now=nowMin(), M=model(0), ready=M.end<=now, rem=Math.max(0,M.end-now);
   var gauge=Math.max(M.cur,M.peak);
-  var peakLine=M.peak>3?('Далі до ≈ '+comma(M.peak)+' ‰ — небезпечно для життя'):(M.peak>M.cur+0.03?('Далі зросте до ≈ '+comma(M.peak)+' ‰'):'Пунктир на шкалі — ліміт 0,2 ‰');
+  var peakLine=M.peak>3?('Далі до ≈ '+comma(M.peak)+' ‰ — небезпечно для життя'):(M.peak>M.cur+0.03?('Далі зросте до ≈ '+comma(M.peak)+' ‰'):'');
   var c=CATS[S.sc], lit=!!c.lit, h='', plan=null;
   var A=S.plan?planBlock():null;
 
   h+='<div class="hdr"><div class="seg"><button data-a="mode-when" class="'+(S.plan?'':'on')+'" aria-pressed="'+(!S.plan)+'">Коли за кермо</button><button data-a="mode-plan" class="'+(S.plan?'on':'')+'" aria-pressed="'+S.plan+'">Скільки можна</button></div>'+
      '<button class="iconbtn" data-a="settings" aria-label="Налаштування">'+ico(P.gear,22)+'</button></div>';
 
-  h+='<div class="hero"><div class="gauge" role="img" aria-label="Шкала: рівень алкоголю"><div class="fill" style="height:'+(Math.min(gauge/1.5,1)*234).toFixed(0)+'px"></div><div class="lim"></div></div>';
+  h+='<div class="hero"><div class="gauge" role="img" aria-label="Шкала: рівень алкоголю"><div class="fill" style="height:'+(Math.min(gauge/1.5,1)*234).toFixed(0)+'px"></div></div>';
   if(!S.plan){
     h+='<div class="col"><div style="display:flex;flex-direction:column;gap:6px"><div class="cap">'+(ready?'За кермо':'Можна за кермо о')+'</div>'+
        '<h1 class="big">'+(ready?'Можна':hm(M.end))+'</h1><div class="sub">'+(ready?'Алкоголь виведено (орієнтовно)':('Через '+remText(rem)))+'</div></div>'+
-       '<div class="card">Зараз ≈ '+comma(M.cur)+' ‰<small>'+peakLine+'</small></div></div>';
+       '<div class="card">Зараз ≈ '+comma(M.cur)+' ‰'+(peakLine?'<small>'+peakLine+'</small>':'')+'</div></div>';
   } else { h+=A.html; }
   h+='</div>';
 
@@ -279,7 +276,7 @@ function render(){
   if(UI.settings){
     h+='<div class="ov"><div class="sheet" role="dialog" aria-label="Налаштування"><h2>НАЛАШТУВАННЯ</h2>'+
        '<div class="wrow"><label for="winp" style="font-size:16px;font-weight:800">Ваша вага, кг</label><div class="dl"><button class="step" data-a="w-" aria-label="Менше на 1 кг">'+ico(P.minus,22)+'</button><input id="winp" type="number" inputmode="numeric" min="40" max="200" value="'+S.w+'"><button class="step" data-a="w+" aria-label="Більше на 1 кг">'+ico(P.plus,22)+'</button></div></div>'+
-       '<div class="note">Більше нічого вводити не треба. Розрахунок усереднений: виведення 0,14–0,16 ‰ на годину залежно від їжі, ліміт 0,2 ‰. Це оцінка, а не вимір, точність залежить від людини. Якщо є сумнів — не сідайте за кермо.</div>'+
+       '<div class="note">Більше нічого вводити не треба. Розрахунок усереднений: виведення 0,14–0,16 ‰ на годину залежно від їжі. Час «можна» — коли алкоголю в крові буде 0,0 ‰. Це оцінка, а не вимір, точність залежить від людини. Якщо є сумнів — не сідайте за кермо.</div>'+
        '<button class="danger" data-a="clear">'+(UI.clearArmed?'Точно очистити? Торкніться ще раз':'Очистити журнал')+'</button>'+
        '<button class="primary" data-a="settings-close">ГОТОВО</button></div></div>';
   }
@@ -318,6 +315,7 @@ document.addEventListener('change',function(e){
   if(e.target&&e.target.id==='winp'){ setW(parseFloat(e.target.value)); render(); }
 });
 setInterval(function(){ if(!UI.pick&&!UI.settings) render(); },20000);
+['gesturestart','gesturechange','gestureend'].forEach(function(n){ document.addEventListener(n,function(e){ e.preventDefault(); }); });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden&&!UI.pick&&!UI.settings) render(); });
 render();
 })();
