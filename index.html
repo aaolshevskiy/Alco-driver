@@ -40,6 +40,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-se
 .step{width:48px;height:48px;flex:none;border:3px solid #111;border-radius:14px;background:#fff;box-shadow:3px 3px 0 #111;display:flex;align-items:center;justify-content:center}
 .amain{font-family:'Unbounded',sans-serif;font-weight:900;font-size:30px;line-height:1.1;letter-spacing:-0.02em}
 .arem{font-size:15px;font-weight:800;line-height:1.2}
+.bufbtn{align-self:flex-start;min-height:40px;padding:0 12px;border:3px solid #111;border-radius:12px;background:#fff;font-weight:800;font-size:13px}
 .glasses{display:flex;align-items:flex-end;gap:5px;min-height:38px}
 .glasses span{font-size:15px;font-weight:800;padding-bottom:4px}
 .asub{font-size:13px;font-weight:700;line-height:1.25}
@@ -103,25 +104,26 @@ button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-se
 
 /* ---------- Довідники ---------- */
 var CATS=[
- {n1:'Міцне',n2:'40°',full:'Міцне 40°',abv:40,vols:[30,50],icon:'M7 4h10l-1.2 14a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z M7.4 9h9.2'},
- {n1:'Міцне',n2:'35°',full:'Міцне 35°',abv:35,vols:[30,50],icon:'M7 4h10l-1.2 14a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z M7.4 9h9.2'},
- {n1:'Лікер',n2:'25°',full:'Лікер 25°',abv:25,vols:[25,50,100],icon:'M7 4h10l-1.2 14a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z M7.4 9h9.2'},
- {n1:'Кріплене',n2:'18°',full:'Кріплене вино',abv:18,vols:[50,100,150],icon:'M8 3h8l.5 6a4.5 4.5 0 0 1-9 0z M12 13.5V20 M8.5 20.5h7'},
- {n1:'Сухе вино',n2:'12°',full:'Сухе вино',abv:12,vols:[100,150,200],icon:'M8 3h8l.5 6a4.5 4.5 0 0 1-9 0z M12 13.5V20 M8.5 20.5h7'},
- {n1:'Ігристе',n2:'11°',full:'Ігристе',abv:11,vols:[100,150,200],icon:'M8 3h8l.5 6a4.5 4.5 0 0 1-9 0z M12 13.5V20 M8.5 20.5h7'},
- {n1:'Пиво/сидр',n2:'5°',full:'Пиво / сидр',abv:5,vols:[330,500,1000],lit:true,icon:'M6 6h10v13a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 6 19z M16 9h2.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H16 M6 6c0-1.5 1.5-2.5 3-2.5s1.5 1 3 1 2.5-1 4-.5'},
- {n1:'Коктейль',n2:'12°',full:'Коктейль',abv:12,vols:[150,200,300],icon:'M4 4h16l-8 9z M12 13v7 M8 20.5h8'}
+ {n1:'Міцне',n2:'40°',full:'Міцне 40°',abv:40,ab:1.15,vols:[30,50],icon:'M7 4h10l-1.2 14a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z M7.4 9h9.2'},
+ {n1:'Міцне',n2:'35°',full:'Міцне 35°',abv:35,ab:1.1,vols:[30,50],icon:'M7 4h10l-1.2 14a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z M7.4 9h9.2'},
+ {n1:'Лікер',n2:'25°',full:'Лікер 25°',abv:25,ab:0.8,vols:[25,50,100],icon:'M7 4h10l-1.2 14a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8z M7.4 9h9.2'},
+ {n1:'Кріплене',n2:'18°',full:'Кріплене вино',abv:18,ab:0.75,vols:[50,100,150],icon:'M8 3h8l.5 6a4.5 4.5 0 0 1-9 0z M12 13.5V20 M8.5 20.5h7'},
+ {n1:'Сухе вино',n2:'12°',full:'Сухе вино',abv:12,ab:1,vols:[100,150,200],icon:'M8 3h8l.5 6a4.5 4.5 0 0 1-9 0z M12 13.5V20 M8.5 20.5h7'},
+ {n1:'Ігристе',n2:'11°',full:'Ігристе',abv:11,ab:0.7,vols:[100,150,200],icon:'M8 3h8l.5 6a4.5 4.5 0 0 1-9 0z M12 13.5V20 M8.5 20.5h7'},
+ {n1:'Пиво/сидр',n2:'5°',full:'Пиво / сидр',abv:5,ab:1.1,vols:[330,500,1000],lit:true,icon:'M6 6h10v13a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 6 19z M16 9h2.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H16 M6 6c0-1.5 1.5-2.5 3-2.5s1.5 1 3 1 2.5-1 4-.5'},
+ {n1:'Коктейль',n2:'12°',full:'Коктейль',abv:12,ab:0.9,vols:[150,200,300],icon:'M4 4h16l-8 9z M12 13v7 M8 20.5h8'}
 ];
 var FOODS=['Трошки','Нормально','Наївся'];
 var LAG=[30,60,120];            // хв, поки алкоголь всмоктується
 var ABS=[1,1,1];          // частка алкоголю, що засвоюється
-var ELIM=[0.10,0.10,0.10];     // ‰ на годину (обережно: повільне виведення)
-var R=0.55;                    // коефіцієнт Відмарка (обережний, як для жінок/повнішої статури)
-var BUFFER=60;                 // запас, хв (режим «Скільки можна»)
+var ELIM_G=5.0;                // г чистого спирту на годину для людини ~70 кг (обережно; середнє ≈ 7)
+var R_SEX={m:0.68,f:0.55,u:0.55};  // коефіцієнт Відмарка; «не вказано» = обережно, як для жінок
+var KM=0.04, ZERO=0.01;        // ‰: нелінійний «хвіст» виведення (Міхаеліс—Ментен) і межа «нуля»
+var BUFS=[30,60,120,180];      // варіанти запасу, хв
 var KEY='alco_control_v1';
 
 /* ---------- Стан ---------- */
-var S={v:2,drinks:[],nid:1,w:80,wSet:false,food:1,sc:0,plan:true,dl:480,tab:'log'};
+var S={v:2,drinks:[],nid:1,w:80,wSet:false,sex:'u',buf:60,food:1,sc:0,plan:true,dl:480,tab:'log'};
 var UI={pick:false,settings:false,clearArmed:false};
 try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); for(var k in S){ if(o[k]!==undefined) S[k]=o[k]; } if(o.v!==2){ S.plan=true; S.v=2; }}}catch(e){}
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
@@ -134,20 +136,26 @@ if(!S.wSet) UI.settings=true;
 function gramsOf(d){ return d.ml*CATS[d.c].abv/100*0.789; }
 // Модель: Відмарк + лінійне виведення; їжа змінює швидкість всмоктування, засвоєння й виведення.
 function model(extraG){
-  var now=nowMin(), lag=LAG[S.food], fa=ABS[S.food], el=ELIM[S.food]/60, w=S.w;
-  var L=S.drinks.map(function(d){ return {t:d.t,k:gramsOf(d)*fa/(w*R)/lag}; });
-  if(extraG>0) L.push({t:now,k:extraG*fa/(w*R)/lag});
+  var now=nowMin(), base=LAG[S.food], fa=ABS[S.food], w=S.w;
+  // Об'єм розподілу: зайва вага (жир майже без води) розбавляє алкоголь лише наполовину; стать змінює коефіцієнт.
+  var wEff=w<=75?w:75+0.5*(w-75), vd=wEff*(R_SEX[S.sex]||R_SEX.u);
+  // Макс. швидкість виведення: печінка працює за вагою не пропорційно (≈ корінь із ваги).
+  var el=ELIM_G*Math.sqrt(w/70)/vd/60;
+  // Швидкість всмоктування залежить від їжі та типу напою.
+  var L=S.drinks.map(function(d){ var lg=Math.max(10,Math.round(base*CATS[d.c].ab)); return {t:d.t,lag:lg,k:gramsOf(d)*fa/vd/lg}; });
+  if(extraG>0){ var lg=Math.max(10,Math.round(base*CATS[S.sc].ab)); L.push({t:now,lag:lg,k:extraG*fa/vd/lg}); }
   if(!L.length) return {end:now,cur:0,peak:0};
-  var t0=Infinity,z=-Infinity,i;
-  for(i=0;i<L.length;i++){ if(L[i].t<t0)t0=L[i].t; if(L[i].t>z)z=L[i].t; }
+  var t0=Infinity,zEnd=-Infinity,i;
+  for(i=0;i<L.length;i++){ if(L[i].t<t0)t0=L[i].t; if(L[i].t+L[i].lag>zEnd)zEnd=L[i].t+L[i].lag; }
   var b=0,cur=0,peak=0,end=-1,cap=t0+30*1440;
   for(var t=t0;t<cap;t++){
     var inc=0;
-    for(i=0;i<L.length;i++){ if(t>=L[i].t&&t<L[i].t+lag) inc+=L[i].k; }
-    b+=inc; if(b>0) b=Math.max(0,b-el);
+    for(i=0;i<L.length;i++){ if(t>=L[i].t&&t<L[i].t+L[i].lag) inc+=L[i].k; }
+    b+=inc;
+    if(b>0) b=Math.max(0,b-el*b/(KM+b));   // біля нуля виведення сповільнюється
     if(t===now) cur=b;
     if(t>=now&&b>peak) peak=b;
-    if(t>=z+lag-1&&b<=0){ end=t; break; }
+    if(t>=zEnd-1&&b<ZERO){ end=t; break; }
   }
   if(end<0) end=cap;
   return {end:end,cur:cur,peak:peak};
@@ -157,7 +165,7 @@ function deadlineMin(){
   var m=Math.floor(d.getTime()/60000); if(m<=nowMin()) m+=1440; return m;
 }
 function allowance(){
-  var now=nowMin(), D=deadlineMin(), target=D-BUFFER, end0=model(0).end;
+  var now=nowMin(), D=deadlineMin(), target=D-S.buf, end0=model(0).end;
   var g=0;
   if(end0<=target){ var lo=0,hi=600; for(var i=0;i<22;i++){ var m=(lo+hi)/2; if(model(m).end<=target) lo=m; else hi=m; } g=lo; }
   return {g:g,end0:end0,D:D};
@@ -204,13 +212,14 @@ function planBlock(){
   var total=lit?(Math.floor(aml/100)/10):(Math.floor(aml/step)*step);
   var pk=A.g>0?model(A.g).peak:0;
   var warn=pk>3?'Небезпечно для життя':(pk>1.5?'Дуже сильне сп\'яніння':(pk>0.8?'Сильне сп\'яніння':''));
-  var sub=A.g<=0?('Більше не можна: вийде о '+hm(A.end0)+', а за кермо о '+hm(A.D)):('разом ≈ '+(lit?comma(total,1):total)+' '+(lit?'л':'мл')+' · запас '+BUFFER+' хв');
+  var sub=A.g<=0?('Більше не можна: вийде о '+hm(A.end0)+', а за кермо о '+hm(A.D)):('разом ≈ '+(lit?comma(total,1):total)+' '+(lit?'л':'мл')+'');
   return {A:A,html:
     '<div class="col"><div style="display:flex;flex-direction:column;gap:6px"><div class="cap">Мені за кермо о</div>'+
     '<div class="dl"><button class="step" data-a="dl-" aria-label="Раніше на 15 хвилин">'+ico(P.minus,22)+'</button><div class="t">'+hm2(S.dl)+'</div><button class="step" data-a="dl+" aria-label="Пізніше на 15 хвилин">'+ico(P.plus,22)+'</button></div></div>'+
     '<div style="display:flex;flex-direction:column;gap:4px"><div class="cap">Ще можна: '+c.full+'</div><div class="amain">'+main+'</div>'+(rem?'<div class="arem">'+rem+'</div>':'')+
-    '<div class="glasses">'+g+(full>6?'<span>+ ще '+(full-6)+'</span>':'')+'</div><div class="asub">'+sub+'</div>'+(pk>0.3?'<div class="asub" style="font-weight:800">Пік ≈ '+comma(pk)+' ‰'+(warn?' · '+warn:'')+'</div>':'')+'</div></div>'};
+    '<div class="glasses">'+g+(full>6?'<span>+ ще '+(full-6)+'</span>':'')+'</div><div class="asub">'+sub+'</div><button class="bufbtn" data-a="buf" aria-label="Змінити запас часу">Запас: '+bufLabel(S.buf)+' · змінити</button>'+(pk>0.3?'<div class="asub" style="font-weight:800">Пік ≈ '+comma(pk)+' ‰'+(warn?' · '+warn:'')+'</div>':'')+'</div></div>'};
 }
+function bufLabel(m){ return m<60?(m+' хв'):((m/60)+' год'); }
 function hm2(m){ return pad(Math.floor(m/60))+':'+pad(m%60); }
 
 /* ---------- Відмальовування ---------- */
@@ -278,7 +287,8 @@ function render(){
   if(UI.settings){
     h+='<div class="overlay"><div class="sheet" role="dialog" aria-label="Налаштування"><h2>НАЛАШТУВАННЯ</h2>'+
        '<div class="wrow"><label for="winp" style="font-size:16px;font-weight:800">Ваша вага, кг</label><div class="dl"><button class="step" data-a="w-" aria-label="Менше на 1 кг">'+ico(P.minus,22)+'</button><input id="winp" type="number" inputmode="numeric" min="40" max="200" value="'+S.w+'"><button class="step" data-a="w+" aria-label="Більше на 1 кг">'+ico(P.plus,22)+'</button></div></div>'+
-       '<div class="note">Більше нічого вводити не треба. Розрахунок усереднений: обережна оцінка: виведення 0,10 ‰ на годину, запас 60 хв. Їжа лише уповільнює всмоктування (нижчий пік), але не скорочує час. Час «можна» — коли алкоголю в крові буде 0,0 ‰. Це оцінка, а не вимір, точність залежить від людини. Якщо є сумнів — не сідайте за кермо.</div>'+
+       '<div class="food"><small>Стать (необов\'язково, уточнює розрахунок)</small><div class="chips">'+[['m','Чоловік'],['f','Жінка'],['u','Не вказувати']].map(function(x){ return '<button data-a="sex" data-v="'+x[0]+'" class="'+(S.sex===x[0]?'on':'')+'" aria-pressed="'+(S.sex===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></div>'+
+       '<div class="note">Більше нічого вводити не треба. Розрахунок обережний: виведення ≈ 5 г спирту на годину (для 70 кг), у важчих людей трохи швидше, але не пропорційно вазі; біля нуля виведення сповільнюється. Швидкість всмоктування залежить від їжі та типу напою (газоване й кріплене швидше, міцне повільніше). Їжа знижує пік, але не скорочує час. Запас перед виїздом змінюється кнопкою в режимі «Скільки можна». Час «можна» — коли алкоголю в крові буде 0,0 ‰. Це оцінка, а не вимір, точність залежить від людини. Якщо є сумнів — не сідайте за кермо.</div>'+
        '<button class="danger" data-a="clear">'+(UI.clearArmed?'Точно очистити? Торкніться ще раз':'Очистити журнал')+'</button>'+
        '<button class="primary" data-a="settings-close">ГОТОВО</button></div></div>';
   }
@@ -302,6 +312,8 @@ document.addEventListener('click',function(e){
     case 'add': S.drinks.push({id:S.nid++,c:S.sc,ml:Number(v),t:nowMin()}); break;
     case 'del': S.drinks=S.drinks.filter(function(d){return d.id!==Number(v);}); break;
     case 'food': S.food=Number(v); break;
+    case 'sex': S.sex=v; break;
+    case 'buf': S.buf=BUFS[(BUFS.indexOf(S.buf)+1)%BUFS.length]; break;
     case 'tab': S.tab=v; break;
     case 'dl-': S.dl=(S.dl+1440-15)%1440; break;
     case 'dl+': S.dl=(S.dl+15)%1440; break;
